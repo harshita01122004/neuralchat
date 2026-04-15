@@ -1,315 +1,175 @@
 # 🤖 NeuralChat — AI Chatbot Web Application
-### College Final Year Project
 
-A full-stack AI chatbot web application built with **Node.js**, **Express**, **MongoDB**, and **Google Gemini AI**.
+🚀 A full-stack AI chatbot web application built using **Node.js, Express.js, MongoDB, and Ollama (LLaMA models)**.
+This application enables users to interact with an intelligent chatbot in real time with secure authentication and persistent chat history.
 
 ---
 
-## 📁 Project Folder Structure
+## 📌 Features
+
+* 🔐 User Authentication (JWT + bcrypt)
+* 💬 Real-time Chat Interface
+* 🧠 AI Responses using **Ollama + LLaMA (Local AI Model)**
+* 📜 Chat History Storage (MongoDB)
+* 🗂️ Multiple Conversations Support
+* 📱 Responsive UI
+* 🔒 Protected Routes & Secure API
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer    | Technology            |
+| -------- | --------------------- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend  | Node.js, Express.js   |
+| Database | MongoDB + Mongoose    |
+| AI Model | Ollama (LLaMA)        |
+| Auth     | JWT + bcrypt          |
+
+---
+
+## 📁 Project Structure
 
 ```
 ai-chatbot-app/
 │
-├── backend/                        # All server-side code
+├── backend/
 │   ├── config/
-│   │   └── gemini.js               # Google Gemini AI integration
+│   │   └── ollama.js
 │   ├── middleware/
-│   │   └── authMiddleware.js       # JWT authentication middleware
+│   │   └── authMiddleware.js
 │   ├── models/
-│   │   ├── User.js                 # MongoDB User schema
-│   │   └── Conversation.js         # MongoDB Chat/Conversation schema
+│   │   ├── User.js
+│   │   └── Conversation.js
 │   ├── routes/
-│   │   ├── authRoutes.js           # Register & Login routes
-│   │   └── chatRoutes.js           # Chat API routes
-│   └── server.js                   # Main Express server
+│   │   ├── authRoutes.js
+│   │   └── chatRoutes.js
+│   └── server.js
 │
-├── frontend/                       # All client-side code
+├── frontend/
 │   ├── css/
-│   │   ├── auth.css                # Login & Register page styles
-│   │   └── chat.css                # Chat page styles
 │   ├── js/
-│   │   ├── auth.js                 # Shared auth utilities
-│   │   └── chat.js                 # Chat page logic
 │   └── pages/
-│       ├── login.html              # Login page
-│       ├── register.html           # Registration page
-│       └── chat.html               # Main chat interface
 │
-├── .env.example                    # Sample environment variables
-├── .gitignore                      # Files to exclude from Git
-├── package.json                    # Project dependencies
-└── README.md                       # This file
+├── .env
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 🔧 Tech Stack
+## ⚙️ Installation & Setup
 
-| Layer       | Technology                          |
-|-------------|-------------------------------------|
-| Frontend    | HTML5, CSS3, Vanilla JavaScript     |
-| Backend     | Node.js, Express.js                 |
-| Database    | MongoDB + Mongoose ODM              |
-| AI Service  | Google Gemini 1.5 Flash API         |
-| Auth        | JWT (JSON Web Tokens) + bcryptjs    |
+### 1️⃣ Clone Repository
 
----
-
-## ✅ Features
-
-- 👤 User Registration with password hashing (bcrypt)
-- 🔐 Secure Login with JWT authentication
-- 💬 Real-time Chat interface
-- 🤖 AI responses via Google Gemini
-- 📜 Persistent chat history stored in MongoDB
-- 🗂️ Multiple conversations with sidebar history
-- 📱 Responsive design (works on mobile)
-- 🔒 Protected routes (unauthorized users redirected to login)
-- 🚪 Logout functionality
-
----
-
-## 🚀 Step-by-Step Setup Guide
-
-### Prerequisites
-Make sure you have installed:
-- [Node.js](https://nodejs.org) (v18 or higher) — `node --version`
-- [MongoDB](https://www.mongodb.com/try/download/community) (Community Edition)
-- A Google Gemini API key (free)
-
----
-
-### Step 1 — Download the project
-If you downloaded as a ZIP, extract it. Or if using Git:
 ```bash
-git clone <your-repo-url>
-cd ai-chatbot-app
+git clone https://github.com/your-username/neuralchat-ai-chatbot.git
+cd neuralchat-ai-chatbot
 ```
 
 ---
 
-### Step 2 — Install dependencies
+### 2️⃣ Install Dependencies
+
 ```bash
 npm install
 ```
-This installs: express, mongoose, bcryptjs, jsonwebtoken, dotenv, cors, @google/generative-ai, nodemon.
 
 ---
 
-### Step 3 — Get your Google Gemini API key (FREE)
+### 3️⃣ Setup Environment Variables
 
-1. Go to [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)
-2. Sign in with your Google account
-3. Click **"Create API Key"**
-4. Copy the key — you'll need it in the next step
+Create `.env` file:
 
----
-
-### Step 4 — Configure environment variables
-
-Copy the example env file and fill in your values:
-```bash
-# On Windows:
-copy .env.example .env
-
-# On Mac/Linux:
-cp .env.example .env
-```
-
-Now open `.env` and edit it:
 ```
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/neuralchat
-JWT_SECRET=pick_any_long_random_string_here_abc123xyz
+JWT_SECRET=your_secret_key
 JWT_EXPIRES_IN=7d
-GEMINI_API_KEY=paste_your_gemini_key_here
-```
-
-> ⚠️ **Important:** Never share your `.env` file or commit it to GitHub.
-
----
-
-### Step 5 — Start MongoDB
-
-**On Windows:**
-```
-Open "Services" → Find "MongoDB" → Start
-```
-Or via command prompt:
-```bash
-net start MongoDB
-```
-
-**On Mac:**
-```bash
-brew services start mongodb-community
-```
-
-**On Linux (Ubuntu):**
-```bash
-sudo systemctl start mongod
-```
-
-Verify MongoDB is running:
-```bash
-mongosh
-# You should see a MongoDB shell prompt
 ```
 
 ---
 
-### Step 6 — Start the server
+### 4️⃣ Install & Run Ollama
 
-**Development mode (auto-restarts on file change):**
+Download Ollama:
+👉 https://ollama.com/
+
+Run LLaMA model:
+
+```bash
+ollama run llama3
+```
+
+---
+
+### 5️⃣ Start Server
+
 ```bash
 npm run dev
 ```
 
-**Production mode:**
-```bash
-npm start
-```
-
-You should see:
-```
-✅  MongoDB connected successfully
-🚀  NeuralChat server running at http://localhost:5000
-```
-
 ---
 
-### Step 7 — Open the application
+### 6️⃣ Open Application
 
-Open your browser and go to:
 ```
 http://localhost:5000
 ```
 
-You'll be redirected to the Login page.
-
-1. Click **"Create one"** to register a new account
-2. Fill in your name, email, and password
-3. Click **"Create Account"** → you'll be redirected to Login
-4. Log in with your credentials
-5. Start chatting with the AI! 🎉
-
 ---
 
-## 🌐 API Endpoints Reference
+## 🔗 API Endpoints
 
-### Authentication
-| Method | Endpoint             | Description        | Auth Required |
-|--------|----------------------|--------------------|---------------|
-| POST   | /api/auth/register   | Create new account | No            |
-| POST   | /api/auth/login      | Login user         | No            |
+### Auth
 
-#### Register Body:
-```json
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123"
-}
-```
-
-#### Login Body:
-```json
-{
-  "email": "john@example.com",
-  "password": "password123"
-}
-```
-
-#### Login Response:
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "user": { "id": "...", "name": "John Doe", "email": "john@example.com" }
-}
-```
-
----
+* POST `/api/auth/register`
+* POST `/api/auth/login`
 
 ### Chat
-| Method | Endpoint               | Description               | Auth Required |
-|--------|------------------------|---------------------------|---------------|
-| POST   | /api/chat              | Send message, get AI reply | Yes (Bearer)  |
-| GET    | /api/chat/history      | List all conversations     | Yes           |
-| GET    | /api/chat/history/:id  | Get messages in one chat   | Yes           |
-| DELETE | /api/chat/history/:id  | Delete a conversation      | Yes           |
 
-#### Chat Body:
-```json
-{
-  "message": "What is machine learning?",
-  "conversationId": "optional_existing_id"
-}
-```
-
----
-
-## 🗄️ MongoDB Collections
-
-### users
-```js
-{
-  _id:       ObjectId,
-  name:      String,
-  email:     String (unique),
-  password:  String (hashed with bcrypt),
-  createdAt: Date,
-  updatedAt: Date
-}
-```
-
-### conversations
-```js
-{
-  _id:      ObjectId,
-  userId:   ObjectId (ref: User),
-  preview:  String,
-  messages: [
-    {
-      role:      "user" | "ai",
-      content:   String,
-      timestamp: Date
-    }
-  ],
-  createdAt: Date,
-  updatedAt: Date
-}
-```
-
----
-
-## 🐛 Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| `MongoDB connection error` | Make sure MongoDB service is running |
-| `Cannot find module` | Run `npm install` again |
-| AI returns "API_KEY error" | Check your GEMINI_API_KEY in `.env` |
-| Page shows "Not authorized" | Clear localStorage and login again |
-| Port 5000 already in use | Change `PORT=5001` in `.env` |
-
----
-
-## 📸 Pages Overview
-
-- **`/pages/login.html`** — Email + Password login with JWT
-- **`/pages/register.html`** — Name + Email + Password signup with strength meter
-- **`/pages/chat.html`** — Full chat interface with sidebar history
+* POST `/api/chat`
+* GET `/api/chat/history`
+* DELETE `/api/chat/history/:id`
 
 ---
 
 ## 🔒 Security Features
 
-- Passwords hashed with **bcrypt** (salt rounds: 12)
-- JWT tokens expire after **7 days**
-- Protected routes with middleware
-- User can only access their own conversations
-- HTML escaped in message rendering (XSS prevention)
+* Password hashing using bcrypt
+* JWT-based authentication
+* Protected API routes
+* Secure environment variables
 
 ---
 
-*Built for college final year project — Node.js + Express + MongoDB + Google Gemini AI*
+## 📸 Screenshots
+
+* Login Page
+* Register Page
+* Chat Interface
+* Chat History
+
+---
+
+## 🚀 Future Improvements
+
+* 🎤 Voice Chat Support
+* 🌍 Multi-language Support
+* ☁️ Cloud Deployment
+* ⚡ Streaming AI Responses
+* 🎨 React-based UI
+
+---
+
+## 👩‍💻 Author
+
+**Harshita Sharma**
+MCA Student
+
+---
+
+## ⭐ Support
+
+If you like this project, give it a ⭐ on GitHub!
